@@ -1,0 +1,8 @@
+# Phase-1 scripts use only the Python standard library.
+# The packages below are recommended for notebooks and later MMM phases.
+pandas>=2.2
+numpy>=1.26
+jupyterlab>=4.0
+matplotlib>=3.8
+seaborn>=0.13
+streamlit>=1.35
