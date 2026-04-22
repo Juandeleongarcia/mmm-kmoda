@@ -1,0 +1,564 @@
+{
+  "dataset": "C:\\inteligencia artificial\\trabajo mmm\\data\\processed\\mmm_dataset_semanal_ciudad.csv",
+  "modeled_cities": [
+    "Barcelona",
+    "Bilbao",
+    "Madrid",
+    "Sevilla",
+    "Valencia"
+  ],
+  "target": "ventas_netas_sin_iva_eur",
+  "n_rows": 1300,
+  "rows_after_city_filter_before_complete_week_filter": 1310,
+  "excluded_incomplete_week_rows": 10,
+  "n_train": 780,
+  "n_val": 260,
+  "n_test": 260,
+  "split_strategy": "blocked_interleaved_weeks_60_20_20",
+  "variant_name": "adstock_uniform35",
+  "media_columns": [
+    "inv_display_eur",
+    "inv_email_crm_eur",
+    "inv_exterior_eur",
+    "inv_paid_search_eur",
+    "inv_prensa_eur",
+    "inv_radio_local_eur",
+    "inv_social_paid_eur",
+    "inv_video_online_eur"
+  ],
+  "media_feature_map": {
+    "inv_display_eur": "log_media_lag0_ad35_inv_display_eur",
+    "inv_email_crm_eur": "log_media_lag0_ad35_inv_email_crm_eur",
+    "inv_exterior_eur": "log_media_lag0_ad35_inv_exterior_eur",
+    "inv_paid_search_eur": "log_media_lag0_ad35_inv_paid_search_eur",
+    "inv_prensa_eur": "log_media_lag0_ad35_inv_prensa_eur",
+    "inv_radio_local_eur": "log_media_lag0_ad35_inv_radio_local_eur",
+    "inv_social_paid_eur": "log_media_lag0_ad35_inv_social_paid_eur",
+    "inv_video_online_eur": "log_media_lag0_ad35_inv_video_online_eur"
+  },
+  "media_transform": {
+    "variant_name": "adstock_uniform35",
+    "lag_weeks": 0,
+    "uniform_adstock": 0.35,
+    "adstock_profile": "none",
+    "channel_adstock": {
+      "inv_display_eur": 0.35,
+      "inv_email_crm_eur": 0.35,
+      "inv_exterior_eur": 0.35,
+      "inv_paid_search_eur": 0.35,
+      "inv_prensa_eur": 0.35,
+      "inv_radio_local_eur": 0.35,
+      "inv_social_paid_eur": 0.35,
+      "inv_video_online_eur": 0.35
+    }
+  },
+  "selected_features": {
+    "iteration_1": [
+      "inv_display_eur",
+      "inv_email_crm_eur",
+      "inv_exterior_eur",
+      "inv_paid_search_eur",
+      "inv_prensa_eur",
+      "inv_radio_local_eur",
+      "inv_social_paid_eur",
+      "inv_video_online_eur",
+      "city_bilbao",
+      "city_madrid",
+      "city_sevilla",
+      "city_valencia"
+    ],
+    "iteration_2": [
+      "inv_display_eur",
+      "inv_email_crm_eur",
+      "inv_exterior_eur",
+      "inv_paid_search_eur",
+      "inv_prensa_eur",
+      "inv_radio_local_eur",
+      "inv_social_paid_eur",
+      "inv_video_online_eur",
+      "trafico_visitas_tienda",
+      "trafico_sesiones_web",
+      "cal_dias_payday",
+      "cal_dias_rebajas",
+      "cal_dias_black_friday",
+      "cal_dias_navidad",
+      "cal_dias_semana_santa",
+      "cal_dias_vacaciones_escolares",
+      "cal_dias_festivo_local",
+      "cal_dias_incidencia_ecommerce",
+      "cal_media_temperatura_media_c",
+      "cal_media_lluvia_indice",
+      "cal_media_turismo_indice",
+      "city_bilbao",
+      "city_madrid",
+      "city_sevilla",
+      "city_valencia",
+      "week_sin",
+      "week_cos"
+    ],
+    "iteration_3": [
+      "log_media_lag0_ad35_inv_display_eur",
+      "log_media_lag0_ad35_inv_email_crm_eur",
+      "log_media_lag0_ad35_inv_exterior_eur",
+      "log_media_lag0_ad35_inv_paid_search_eur",
+      "log_media_lag0_ad35_inv_prensa_eur",
+      "log_media_lag0_ad35_inv_radio_local_eur",
+      "log_media_lag0_ad35_inv_social_paid_eur",
+      "log_media_lag0_ad35_inv_video_online_eur",
+      "trafico_visitas_tienda",
+      "trafico_sesiones_web",
+      "cal_dias_payday",
+      "cal_dias_rebajas",
+      "cal_dias_black_friday",
+      "cal_dias_navidad",
+      "cal_dias_semana_santa",
+      "cal_dias_vacaciones_escolares",
+      "cal_dias_festivo_local",
+      "cal_dias_incidencia_ecommerce",
+      "cal_media_temperatura_media_c",
+      "cal_media_lluvia_indice",
+      "cal_media_turismo_indice",
+      "city_bilbao",
+      "city_madrid",
+      "city_sevilla",
+      "city_valencia",
+      "week_sin",
+      "week_cos"
+    ]
+  },
+  "dropped_features": [
+    {
+      "feature": "cal_dias_observados",
+      "reason": "zero_variance"
+    },
+    {
+      "feature": "cal_dias_observados",
+      "reason": "zero_variance"
+    }
+  ],
+  "best_model": "iteration_3_elastic_net",
+  "best_hyperparameters": {
+    "best_alpha": 0.08,
+    "best_l1_ratio": 0.0,
+    "validation_r2_during_tuning": 0.7381810981444568,
+    "train_r2_during_tuning": 0.7252345780855781,
+    "nonzero_media_during_tuning": 8,
+    "candidate_count": 24,
+    "alpha_grid": [
+      0.03,
+      0.05,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.2,
+      0.3
+    ],
+    "l1_ratio_grid": [
+      0.0,
+      0.1,
+      0.2
+    ]
+  },
+  "iterations": {
+    "iteration_1_ols_base": {
+      "model": "OLS media + ciudad",
+      "features": [
+        "inv_display_eur",
+        "inv_email_crm_eur",
+        "inv_exterior_eur",
+        "inv_paid_search_eur",
+        "inv_prensa_eur",
+        "inv_radio_local_eur",
+        "inv_social_paid_eur",
+        "inv_video_online_eur",
+        "city_bilbao",
+        "city_madrid",
+        "city_sevilla",
+        "city_valencia"
+      ],
+      "metrics": {
+        "train": {
+          "r2": 0.40642066095561513,
+          "rmse": 107981.16541278976,
+          "mae": 88772.41931374418
+        },
+        "val": {
+          "r2": 0.42001285505090213,
+          "rmse": 106880.50681664149,
+          "mae": 90526.22947136573
+        },
+        "test": {
+          "r2": 0.44062869034011054,
+          "rmse": 104727.63126893526,
+          "mae": 84832.33230517649
+        },
+        "all": {
+          "r2": 0.4161228587118855,
+          "rmse": 107117.80033243496,
+          "mae": 88335.16394355496
+        }
+      }
+    },
+    "iteration_2_ols_controls": {
+      "model": "OLS media + trafico + calendario",
+      "features": [
+        "inv_display_eur",
+        "inv_email_crm_eur",
+        "inv_exterior_eur",
+        "inv_paid_search_eur",
+        "inv_prensa_eur",
+        "inv_radio_local_eur",
+        "inv_social_paid_eur",
+        "inv_video_online_eur",
+        "trafico_visitas_tienda",
+        "trafico_sesiones_web",
+        "cal_dias_payday",
+        "cal_dias_rebajas",
+        "cal_dias_black_friday",
+        "cal_dias_navidad",
+        "cal_dias_semana_santa",
+        "cal_dias_vacaciones_escolares",
+        "cal_dias_festivo_local",
+        "cal_dias_incidencia_ecommerce",
+        "cal_media_temperatura_media_c",
+        "cal_media_lluvia_indice",
+        "cal_media_turismo_indice",
+        "city_bilbao",
+        "city_madrid",
+        "city_sevilla",
+        "city_valencia",
+        "week_sin",
+        "week_cos"
+      ],
+      "metrics": {
+        "train": {
+          "r2": 0.5452639736413969,
+          "rmse": 94512.29382584091,
+          "mae": 76939.3911030954
+        },
+        "val": {
+          "r2": 0.5569478072153763,
+          "rmse": 93415.03175810784,
+          "mae": 75764.26444200563
+        },
+        "test": {
+          "r2": 0.5370890512984152,
+          "rmse": 95270.82223290313,
+          "mae": 76891.64444674511
+        },
+        "all": {
+          "r2": 0.546090720793887,
+          "rmse": 94446.40679238993,
+          "mae": 76694.81643960738
+        }
+      }
+    },
+    "iteration_3_elastic_net": {
+      "model": "Elastic Net log-log",
+      "features": [
+        "log_media_lag0_ad35_inv_display_eur",
+        "log_media_lag0_ad35_inv_email_crm_eur",
+        "log_media_lag0_ad35_inv_exterior_eur",
+        "log_media_lag0_ad35_inv_paid_search_eur",
+        "log_media_lag0_ad35_inv_prensa_eur",
+        "log_media_lag0_ad35_inv_radio_local_eur",
+        "log_media_lag0_ad35_inv_social_paid_eur",
+        "log_media_lag0_ad35_inv_video_online_eur",
+        "trafico_visitas_tienda",
+        "trafico_sesiones_web",
+        "cal_dias_payday",
+        "cal_dias_rebajas",
+        "cal_dias_black_friday",
+        "cal_dias_navidad",
+        "cal_dias_semana_santa",
+        "cal_dias_vacaciones_escolares",
+        "cal_dias_festivo_local",
+        "cal_dias_incidencia_ecommerce",
+        "cal_media_temperatura_media_c",
+        "cal_media_lluvia_indice",
+        "cal_media_turismo_indice",
+        "city_bilbao",
+        "city_madrid",
+        "city_sevilla",
+        "city_valencia",
+        "week_sin",
+        "week_cos"
+      ],
+      "metrics": {
+        "train": {
+          "r2": 0.7210381209935,
+          "rmse": 74025.4493423505,
+          "mae": 59732.248989221865
+        },
+        "val": {
+          "r2": 0.7550612827288444,
+          "rmse": 69457.32289029435,
+          "mae": 56280.03666861942
+        },
+        "test": {
+          "r2": 0.773241167938447,
+          "rmse": 66679.647111389,
+          "mae": 53831.09113255716
+        },
+        "all": {
+          "r2": 0.7383463388200027,
+          "rmse": 71707.45636681959,
+          "mae": 57861.57495376844
+        }
+      }
+    }
+  },
+  "baseline_diagnostics": {
+    "total_predicted_eur": 760952525.5454409,
+    "neutral_baseline_eur": 755248303.5334445,
+    "neutral_incremental_eur": 5704222.011996366,
+    "neutral_baseline_share_pct": 99.25038398316536,
+    "neutral_incremental_share_pct": 0.7496160168346447,
+    "zero_media_base_eur": 1921311.160632249,
+    "zero_media_incremental_eur": 759031214.3848087,
+    "zero_media_base_share_pct": 0.2524876514806332,
+    "zero_media_incremental_share_pct": 99.74751234851936,
+    "neutral_negative_observations": 620,
+    "zero_media_negative_observations": 0
+  },
+  "final_coefficients": [
+    {
+      "feature": "city_bilbao",
+      "source_channel": "",
+      "coef_standardized": 0.10567790173978794,
+      "coef_raw_feature_scale": 0.2641947543494698
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_paid_search_eur",
+      "source_channel": "inv_paid_search_eur",
+      "coef_standardized": 0.07144260059752065,
+      "coef_raw_feature_scale": 0.1425685205277685
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_video_online_eur",
+      "source_channel": "inv_video_online_eur",
+      "coef_standardized": 0.05354494568366705,
+      "coef_raw_feature_scale": 0.11240519653690347
+    },
+    {
+      "feature": "trafico_sesiones_web",
+      "source_channel": "",
+      "coef_standardized": -0.05306726939534891,
+      "coef_raw_feature_scale": -7.138590792453324e-05
+    },
+    {
+      "feature": "city_sevilla",
+      "source_channel": "",
+      "coef_standardized": 0.0530642491391303,
+      "coef_raw_feature_scale": 0.13266062284782573
+    },
+    {
+      "feature": "cal_dias_incidencia_ecommerce",
+      "source_channel": "",
+      "coef_standardized": -0.045962336345430135,
+      "coef_raw_feature_scale": -0.02380545685424747
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_radio_local_eur",
+      "source_channel": "inv_radio_local_eur",
+      "coef_standardized": 0.04500175568096955,
+      "coef_raw_feature_scale": 0.09293448016028401
+    },
+    {
+      "feature": "cal_dias_rebajas",
+      "source_channel": "",
+      "coef_standardized": -0.044835514729332,
+      "coef_raw_feature_scale": -0.016000582884357663
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_exterior_eur",
+      "source_channel": "inv_exterior_eur",
+      "coef_standardized": 0.042626154908086876,
+      "coef_raw_feature_scale": 0.10353884144408533
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_prensa_eur",
+      "source_channel": "inv_prensa_eur",
+      "coef_standardized": 0.03821337863953101,
+      "coef_raw_feature_scale": 0.09059998268715243
+    },
+    {
+      "feature": "cal_dias_vacaciones_escolares",
+      "source_channel": "",
+      "coef_standardized": -0.038128275501361344,
+      "coef_raw_feature_scale": -0.013756959452611423
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_social_paid_eur",
+      "source_channel": "inv_social_paid_eur",
+      "coef_standardized": 0.03702834449425849,
+      "coef_raw_feature_scale": 0.07753460181272342
+    },
+    {
+      "feature": "city_valencia",
+      "source_channel": "",
+      "coef_standardized": 0.03411371345834576,
+      "coef_raw_feature_scale": 0.08528428364586439
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_display_eur",
+      "source_channel": "inv_display_eur",
+      "coef_standardized": 0.028459089432862773,
+      "coef_raw_feature_scale": 0.054369699522535606
+    },
+    {
+      "feature": "trafico_visitas_tienda",
+      "source_channel": "",
+      "coef_standardized": -0.025560288757235445,
+      "coef_raw_feature_scale": -0.0003409897875570447
+    },
+    {
+      "feature": "cal_dias_navidad",
+      "source_channel": "",
+      "coef_standardized": -0.020977359381031072,
+      "coef_raw_feature_scale": -0.012883738773806644
+    },
+    {
+      "feature": "week_cos",
+      "source_channel": "",
+      "coef_standardized": -0.019527882244228113,
+      "coef_raw_feature_scale": -0.027619729775003852
+    },
+    {
+      "feature": "week_sin",
+      "source_channel": "",
+      "coef_standardized": 0.018717271830746274,
+      "coef_raw_feature_scale": 0.026467218387030686
+    },
+    {
+      "feature": "city_madrid",
+      "source_channel": "",
+      "coef_standardized": -0.016505661506719452,
+      "coef_raw_feature_scale": -0.04126415376679863
+    },
+    {
+      "feature": "cal_media_temperatura_media_c",
+      "source_channel": "",
+      "coef_standardized": 0.016450907950408173,
+      "coef_raw_feature_scale": 0.002497313403951338
+    },
+    {
+      "feature": "log_media_lag0_ad35_inv_email_crm_eur",
+      "source_channel": "inv_email_crm_eur",
+      "coef_standardized": 0.015609954105823519,
+      "coef_raw_feature_scale": 0.027774994714140695
+    },
+    {
+      "feature": "cal_dias_semana_santa",
+      "source_channel": "",
+      "coef_standardized": 0.01419994757709097,
+      "coef_raw_feature_scale": 0.016834282266343904
+    },
+    {
+      "feature": "cal_dias_black_friday",
+      "source_channel": "",
+      "coef_standardized": -0.012899489243626296,
+      "coef_raw_feature_scale": -0.01152923605540072
+    },
+    {
+      "feature": "cal_media_turismo_indice",
+      "source_channel": "",
+      "coef_standardized": -0.012510065131677283,
+      "coef_raw_feature_scale": -0.0006089821845384548
+    },
+    {
+      "feature": "cal_dias_festivo_local",
+      "source_channel": "",
+      "coef_standardized": 0.008578545604760636,
+      "coef_raw_feature_scale": 0.014949758862635342
+    },
+    {
+      "feature": "cal_dias_payday",
+      "source_channel": "",
+      "coef_standardized": -0.0031083998551645663,
+      "coef_raw_feature_scale": -0.001183860482931935
+    },
+    {
+      "feature": "cal_media_lluvia_indice",
+      "source_channel": "",
+      "coef_standardized": -0.0009239143884894824,
+      "coef_raw_feature_scale": -6.911005528633137e-05
+    }
+  ],
+  "channel_contributions": [
+    {
+      "channel": "inv_paid_search_eur",
+      "contribution_eur": 136513604.5939811,
+      "coefficient": 0.07144260059752065,
+      "contribution_pct": 17.98524250476639
+    },
+    {
+      "channel": "inv_video_online_eur",
+      "contribution_eur": 117201849.88780369,
+      "coefficient": 0.05354494568366705,
+      "contribution_pct": 15.4409789303323
+    },
+    {
+      "channel": "inv_exterior_eur",
+      "contribution_eur": 109675985.5170408,
+      "coefficient": 0.042626154908086876,
+      "contribution_pct": 14.449469723841684
+    },
+    {
+      "channel": "inv_radio_local_eur",
+      "contribution_eur": 101624498.74560232,
+      "coefficient": 0.04500175568096955,
+      "contribution_pct": 13.388711402069086
+    },
+    {
+      "channel": "inv_prensa_eur",
+      "contribution_eur": 98467200.15269195,
+      "coefficient": 0.03821337863953101,
+      "contribution_pct": 12.972747139588872
+    },
+    {
+      "channel": "inv_social_paid_eur",
+      "contribution_eur": 93336326.07807754,
+      "coefficient": 0.03702834449425849,
+      "contribution_pct": 12.296770450175256
+    },
+    {
+      "channel": "inv_display_eur",
+      "contribution_eur": 66751968.34406984,
+      "coefficient": 0.028459089432862773,
+      "contribution_pct": 8.794364062902472
+    },
+    {
+      "channel": "inv_email_crm_eur",
+      "contribution_eur": 35459781.065541424,
+      "coefficient": 0.015609954105823519,
+      "contribution_pct": 4.671715786323941
+    }
+  ],
+  "top_channels": [
+    {
+      "channel": "inv_paid_search_eur",
+      "contribution_eur": 136513604.5939811,
+      "coefficient": 0.07144260059752065,
+      "contribution_pct": 17.98524250476639
+    },
+    {
+      "channel": "inv_video_online_eur",
+      "contribution_eur": 117201849.88780369,
+      "coefficient": 0.05354494568366705,
+      "contribution_pct": 15.4409789303323
+    },
+    {
+      "channel": "inv_exterior_eur",
+      "contribution_eur": 109675985.5170408,
+      "coefficient": 0.042626154908086876,
+      "contribution_pct": 14.449469723841684
+    }
+  ],
+  "plots": {
+    "real_vs_predicho": "C:\\inteligencia artificial\\trabajo mmm\\outputs\\plots\\real_vs_predicho.png",
+    "contribucion_canales": "C:\\inteligencia artificial\\trabajo mmm\\outputs\\plots\\contribucion_canales.png",
+    "evolucion_top2_canales": "C:\\inteligencia artificial\\trabajo mmm\\outputs\\plots\\evolucion_top2_canales.png"
+  }
+}

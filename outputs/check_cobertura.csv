@@ -1,0 +1,2 @@
+n_weeks,n_cities,expected_rows,actual_rows,duplicate_week_city_keys,first_week,last_week,cities
+262,10,2620,2620,0,2019-12-30,2024-12-30,"['A Coruna', 'Barcelona', 'Bilbao', 'Madrid', 'Malaga', 'Murcia', 'Palma', 'Sevilla', 'Valencia', 'Zaragoza']"
